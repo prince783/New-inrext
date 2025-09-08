@@ -1,11 +1,18 @@
 /* eslint-disable react/no-unescaped-entities */
+/* eslint-disable no-unused-vars */
+"use client";
+
+import React, { useEffect } from "react";
+import { useTheme } from "../content/ThemeContext";
 import Link from "next/link";
-import Image from "next/image";
 
 const Achievements = () => {
-  // Static dark mode for SSR
-  const isDarkMode = true;
-
+  const { isDarkMode } = useTheme();
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo(0, 0);
+    }
+  }, []);
   return (
     <>
       <div
@@ -67,13 +74,10 @@ const Achievements = () => {
               This recognition reflects our unwavering commitment to excellence,
               trust, and results in the real estate landscape
             </p>
-            <Image
+            <img
               className="z-[1] lg:h-[15rem] md:h-[9.2rem] h-[6.5rem] lg:top-[17.5rem] md:top-[13.5rem] top-[9.5rem] lg:left-[11.5rem] md:left-[8.1rem] left-[5.2rem] absolute"
               src="/images/Awards/Godrej jardinia.jpg"
               alt=""
-              width={300}
-              height={240}
-              priority
             />
             <h1 className="uppercase inter z-[1] text-blue-500 font-extrabold lg:text-[3.2rem] text-[1.5rem] lg:bottom-[5rem] md:bottom-[3.3rem] bottom-[4.5rem] lg:left-[18rem] md:left-[12.7rem] left-[7.9rem] absolute  ">
               Godrej
@@ -110,13 +114,10 @@ const Achievements = () => {
               strong partnerships we build and the shared success we strive for
               in every collaboration.
             </p>
-            <Image
+            <img
               className="z-[1] lg:h-[21rem] md:h-[13rem] h-[9rem] lg:top-[13rem] md:top-[10rem] top-[7.5rem] lg:right-[13.5rem] md:right-[9.5rem] right-[6.5rem] absolute"
               src="/images/Awards/Award 6.png"
               alt=""
-              width={420}
-              height={336}
-              priority
             />
             <h1 className="uppercase inter z-[1] text-blue-500 font-extrabold lg:text-[3.2rem] text-[1.5rem] lg:bottom-[5.2rem] md:bottom-[4.3rem] bottom-[4.8rem] lg:left-[22.4rem] md:left-[23.5rem] left-[5rem] absolute  ">
               cxc
@@ -176,13 +177,10 @@ const Achievements = () => {
               delivering lasting value and fostering trust in every
               collaboration.
             </p>
-            <Image
+            <img
               className="z-[1] lg:h-[15rem] md:h-[9.2rem] h-[6.5rem] lg:top-[17.5rem] md:top-[13.5rem] top-[9.5rem] lg:left-[12.5rem] md:left-[9.1rem] left-[6.2rem] absolute"
               src="/images/Awards/Lake farms award.jpg"
               alt=""
-              width={300}
-              height={240}
-              priority
             />
             <h1 className="uppercase inter z-[1] text-blue-500 font-extrabold lg:text-[3.2rem] text-[1.5rem] lg:bottom-[5.5rem] md:bottom-[3.6rem] bottom-[4.7rem] lg:left-[19.5rem] md:left-[13.9rem] left-[8.9rem] absolute  ">
               The Lake
@@ -219,13 +217,10 @@ const Achievements = () => {
               reminder of the smiles we help secure through strong, enduring
               alliances.
             </p>
-            <Image
+            <img
               className="z-[1] lg:h-[21rem] md:h-[13rem] h-[9rem] lg:top-[13rem] md:top-[10rem] top-[7.5rem] lg:right-[13.5rem] md:right-[9.5rem] right-[6.5rem] absolute"
               src="/images/Awards/Award 8.png"
               alt=""
-              width={420}
-              height={336}
-              priority
             />
             <h1 className="uppercase inter z-[1] text-blue-500 font-extrabold lg:text-[3.2rem] text-[1.5rem] lg:bottom-[4.1rem] md:bottom-[3.4rem] bottom-[4.4rem] lg:left-[26rem] md:left-[25.5rem] left-[7rem] absolute  ">
               imperia
@@ -284,13 +279,10 @@ const Achievements = () => {
               unwavering commitment to excellence in one of Noida’s most iconic
               developments.
             </p>
-            <Image
+            <img
               className="z-[1] lg:h-[30rem] md:h-[19rem] h-[13rem] lg:top-[9.5rem] md:top-[8.2rem] top-[6.4rem] lg:left-[6.5rem] md:left-[5rem] left-[3rem] absolute"
               src="/images/Awards/Award 10.png"
               alt=""
-              width={600}
-              height={416}
-              priority
             />
             <h1 className="uppercase inter z-[1] text-blue-500 font-extrabold lg:text-[3.2rem] text-[1.5rem] lg:bottom-[5.8rem] md:bottom-[3.5rem] bottom-[4.5rem] lg:left-[20rem] md:left-[15.5rem] left-[9.2rem] absolute  ">
               Eye of
@@ -329,13 +321,10 @@ const Achievements = () => {
               leadership, setting a new benchmark for success at the EON
               Project.
             </p>
-            <Image
+            <img
               className="z-[1] lg:h-[15rem] md:h-[9.2rem] h-[7rem] lg:top-[17.5rem] md:top-[13.5rem] top-[8.7rem] lg:right-[13.5rem] md:right-[10rem] right-[6.5rem] absolute"
               src="/images/Awards/Award 3.png"
               alt=""
-              width={300}
-              height={280}
-              priority
             />
             <h1 className="uppercase inter z-[1] text-blue-500 font-extrabold lg:text-[3.2rem] text-[1.5rem] lg:bottom-[5.4rem] md:bottom-[3.5rem] bottom-[5rem] lg:left-[27.2rem] md:left-[25.8rem] left-[7.2rem] absolute  ">
               Eye of
@@ -361,7 +350,8 @@ const Achievements = () => {
           </div>
         </div>
       </div>
-       <div
+      {/* =========== 7 ================ */}
+      <div
         className={`lg:h-[90vh] h-[45vh]  ${
           isDarkMode ? "bg-black" : "bg-blue-50"
         }`}
@@ -394,13 +384,10 @@ const Achievements = () => {
               in everything we do. Grateful for the honour and inspired to keep
               raising the bar.
             </p>
-            <Image
+            <img
               className="z-[1] lg:h-[15rem] md:h-[9.2rem] h-[6.5rem] lg:top-[17.5rem] md:top-[13.5rem] top-[9.7rem] lg:left-[12.4rem] md:left-[8.5rem] left-[5.5rem] absolute"
               src="/images/Awards/Godrej.jpg"
               alt=""
-              width={300}
-              height={240}
-              priority
             />
             <h1 className="uppercase inter z-[1] text-blue-500 font-extrabold lg:text-[3.2rem] text-[1.5rem] lg:bottom-[5rem] md:bottom-[3.3rem] bottom-[4.3rem] lg:left-[20rem] md:left-[13.8rem] left-[8.6rem] absolute  ">
               Godrej
@@ -416,14 +403,15 @@ const Achievements = () => {
         </div>
       </div>
       {/* -================== */}
-     
       <div
         className={`flex py-10 flex-col justify-center items-center ${
           isDarkMode ? "bg-black" : "bg-blue-50"
         }`}
       >
         <p
-          className={`lg:text-[1.3rem] md:text-[1rem] text-[0.9rem] ${isDarkMode ? "text-white" : "text-blue-500"}`}
+          className={`lg:text-[1.3rem] md:text-[1rem] text-[0.9rem] ${
+            isDarkMode ? "text-white" : "text-blue-500"
+          }`}
         >
           Join Us on Our Journey of Excellence!
         </p>
